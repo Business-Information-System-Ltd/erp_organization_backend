@@ -8,3 +8,9 @@ from .sbu import SBU
 from .profit_center import ProfitCenter
 from .country import Country        
 from .cost_center import CostCenter 
+from .location import Location
+from .facility import Facility
+from .warehouse import Warehouse
+from .storage_location import StorageLocation
+from .project_structure import ProjectStructure
+from .custodian import Custodian

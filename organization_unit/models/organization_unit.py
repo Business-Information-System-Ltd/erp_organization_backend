@@ -4,8 +4,6 @@ from organization_unit.constants.constants import OrganizationUnitType
 
 class OrganizationUnit(BaseModel):
 
-   
-
     parent_unit = models.ForeignKey(
         "self",
         on_delete=models.SET_NULL,
@@ -39,27 +37,25 @@ class OrganizationUnit(BaseModel):
     )
 
     is_cost_center = models.BooleanField(default=False)
-
     is_profit_center = models.BooleanField(default=False)
-
     is_inventory_storable = models.BooleanField(default=False)
-
     is_asset_assignable = models.BooleanField(default=False)
-
     is_active = models.BooleanField(default=True)
 
-    effective_from = models.DateField(
-        null=True,
-        blank=True
+   
+
+    is_effective_from = models.DateTimeField(
+        blank=True,
+        null=True
     )
 
-    effective_to = models.DateField(
-        null=True,
-        blank=True
+    is_effective_to = models.DateTimeField(
+        blank=True,
+        null=True
     )
 
     class Meta:
-        db_table = "org_units"
+        db_table = 'org_units'
 
         permissions = [
             ("add_organization_unit", "Can add organization unit"),
